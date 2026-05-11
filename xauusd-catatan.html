@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catatan Trading XAUUSD</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F7F5;
+    --surface: #FFFFFF;
+    --border: #E8E8E4;
+    --border-2: #D4D4CE;
+    --text: #1A1A1A;
+    --text-2: #6B6B6B;
+    --text-3: #A0A0A0;
+    --green: #1A7F4B;
+    --green-bg: #EDFAF3;
+    --red: #C0392B;
+    --red-bg: #FDF2F1;
+    --accent: #1A1A1A;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ─── LAYOUT ─── */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    margin-bottom: 32px;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: var(--text);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 15px;
+  }
+  .logo-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .logo-sub { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+
+  /* ─── TABS ─── */
+  .tabs {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px;
+    gap: 2px;
+  }
+  .tab {
+    flex: 1;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-2);
+    cursor: pointer;
+    border-radius: 7px;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .tab:hover { color: var(--text); background: var(--bg); }
+  .tab.active { background: var(--text); color: white; }
+
+  /* ─── VIEWS ─── */
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.15s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+  /* ─── FORM CARD ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+  }
+
+  /* ─── FORM FIELDS ─── */
+  .row { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 100px; }
+  .field label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-2);
+    letter-spacing: 0.03em;
+  }
+  .field input, .field select, .field textarea {
+    padding: 10px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6B6B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+    cursor: pointer;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--text);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(26,26,26,0.07);
+  }
+  .field textarea { resize: vertical; min-height: 72px; }
+
+  /* DIRECTION TOGGLE */
+  .dir-toggle { display: flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--bg); }
+  .dir-btn {
+    flex: 1; padding: 10px 8px; text-align: center;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
+    cursor: pointer; transition: all 0.15s;
+    color: var(--text-2);
+  }
+  .dir-btn.active.buy { background: var(--green-bg); color: var(--green); }
+  .dir-btn.active.sell { background: var(--red-bg); color: var(--red); }
+
+  /* ─── PREVIEW ─── */
+  .preview {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-top: 16px;
+  }
+  .preview-item {
+    flex: 1;
+    padding: 14px 16px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .preview-item:last-child { border-right: none; }
+  .preview-label { font-size: 10px; font-weight: 500; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 5px; }
+  .preview-val { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+  .neu { color: var(--text-3); }
+
+  /* ─── BUTTON ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px;
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+    border-radius: var(--radius-sm); cursor: pointer; border: none;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--text); color: white; }
+  .btn-primary:hover { background: #333; }
+  .btn-ghost {
+    background: transparent; color: var(--text-2);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--bg); color: var(--text); }
+
+  .save-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+  .save-msg { font-size: 13px; color: var(--green); opacity: 0; transition: opacity 0.3s; }
+  .save-msg.show { opacity: 1; }
+
+  /* ─── HISTORY ─── */
+  .day-block { margin-bottom: 24px; }
+  .day-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .day-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .day-summary { font-size: 12px; font-weight: 500; }
+
+  .trade-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 6px;
+    transition: border-color 0.15s;
+  }
+  .trade-item:hover { border-color: var(--border-2); }
+
+  .trade-main { display: flex; align-items: center; gap: 10px; }
+  .trade-time { font-size: 12px; color: var(--text-3); min-width: 46px; }
+
+  .badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
+    padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+  }
+  .badge-buy { background: var(--green-bg); color: var(--green); }
+  .badge-sell { background: var(--red-bg); color: var(--red); }
+  .badge-win { background: var(--green-bg); color: var(--green); }
+  .badge-loss { background: var(--red-bg); color: var(--red); }
+  .badge-be { background: #F5F5F0; color: var(--text-2); }
+
+  .trade-session { font-size: 12px; color: var(--text-3); flex: 1; }
+  .trade-pips { font-size: 14px; font-weight: 600; text-align: right; min-width: 75px; }
+  .trade-pnl { font-size: 12px; color: var(--text-2); text-align: right; min-width: 65px; }
+  .trade-del {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-3); font-size: 16px; padding: 2px 4px;
+    border-radius: 4px; line-height: 1; transition: all 0.15s;
+    margin-left: 4px;
+  }
+  .trade-del:hover { background: var(--red-bg); color: var(--red); }
+
+  .trade-detail { font-size: 11px; color: var(--text-3); margin-top: 8px; }
+  .trade-note {
+    font-size: 12px; color: var(--text-2); margin-top: 8px;
+    padding: 8px 10px; background: var(--bg);
+    border-radius: 5px; line-height: 1.5;
+  }
+
+  /* ─── REKAP ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-label { font-size: 10px; font-weight: 500; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
+  .stat-val { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+
+  .section-label {
+    font-size: 11px; font-weight: 600; color: var(--text-3);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin: 24px 0 10px;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { border-bottom: 1px solid var(--border); }
+  thead th {
+    padding: 8px 12px; text-align: left;
+    font-size: 10px; font-weight: 600; color: var(--text-3);
+    text-transform: uppercase; letter-spacing: 0.07em;
+    background: var(--bg);
+  }
+  thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+  thead th:last-child { border-radius: 0 var(--radius-sm) 0 0; text-align: right; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover td { background: var(--bg); }
+  tbody td { padding: 11px 12px; font-size: 13px; color: var(--text); }
+  tbody td:last-child { text-align: right; font-weight: 600; }
+
+  /* ─── EMPTY ─── */
+  .empty { text-align: center; padding: 48px 20px; color: var(--text-3); }
+  .empty-icon { font-size: 36px; margin-bottom: 10px; }
+  .empty p { font-size: 13px; }
+
+  @media (max-width: 480px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo">
+        <div class="logo-icon">✦</div>
+        <div>
+          <div class="logo-name">XAUUSD Journal</div>
+          <div class="logo-sub">Catatan Trading Gold</div>
+        </div>
+      </div>
+      <div id="header-date" style="font-size:12px; color: var(--text-3);"></div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('catat')">📝 Catat</div>
+      <div class="tab" onclick="switchTab('history')">📋 History</div>
+      <div class="tab" onclick="switchTab('rekap')">📊 Rekap</div>
+    </div>
+  </div>
+
+  <!-- ─── TAB CATAT ─── -->
+  <div class="view active" id="view-catat">
+    <div class="card">
+      <div class="card-title">Catatan Trade Baru</div>
+
+      <div class="row">
+        <div class="field" style="max-width:150px">
+          <label>Tanggal</label>
+          <input type="date" id="f-date">
+        </div>
+        <div class="field" style="max-width:120px">
+          <label>Waktu (WIB)</label>
+          <input type="time" id="f-time">
+        </div>
+        <div class="field" style="max-width:130px">
+          <label>Arah</label>
+          <div class="dir-toggle">
+            <div class="dir-btn active buy" id="dir-buy" onclick="setDir('BUY')">▲ BUY</div>
+            <div class="dir-btn sell" id="dir-sell" onclick="setDir('SELL')">▼ SELL</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Sesi</label>
+          <select id="f-session">
+            <option>London</option>
+            <option>New York</option>
+            <option>Asian</option>
+            <option>Overlap</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Harga Entry</label>
+          <input type="number" id="f-entry" step="0.01" placeholder="2345.50" oninput="calcPreview()">
+        </div>
+        <div class="field">
+          <label>Harga Exit</label>
+          <input type="number" id="f-exit" step="0.01" placeholder="2360.00" oninput="calcPreview()">
+        </div>
+        <div class="field" style="max-width:130px">
+          <label>Lot Size</label>
+          <input type="number" id="f-lot" step="0.01" value="0.10" placeholder="0.10" oninput="calcPreview()">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Catatan (opsional)</label>
+          <textarea id="f-note" placeholder="Setup, feeling, pelajaran hari ini..."></textarea>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="preview">
+        <div class="preview-item">
+          <div class="preview-label">Pips</div>
+          <div class="preview-val neu" id="p-pips">—</div>
+        </div>
+        <div class="preview-item">
+          <div class="preview-label">P&L (USD)</div>
+          <div class="preview-val neu" id="p-pnl">—</div>
+        </div>
+        <div class="preview-item">
+          <div class="preview-label">Hasil</div>
+          <div class="preview-val neu" id="p-result">—</div>
+        </div>
+      </div>
+
+      <div class="save-row">
+        <button class="btn btn-primary" onclick="saveTrade()">Simpan Trade</button>
+        <span class="save-msg" id="save-msg">✓ Tersimpan!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TAB HISTORY ─── -->
+  <div class="view" id="view-history">
+    <div id="history-content"></div>
+  </div>
+
+  <!-- ─── TAB REKAP ─── -->
+  <div class="view" id="view-rekap">
+    <div id="rekap-content"></div>
+  </div>
+
+</div>
+
+<script>
+  // ─── DATA ───
+  let trades = JSON.parse(localStorage.getItem('xau_journal_v2') || '[]');
+  let tradeDir = 'BUY';
+
+  function saveDB() { localStorage.setItem('xau_journal_v2', JSON.stringify(trades)); }
+
+  // ─── INIT ───
+  (function init() {
+    const now = new Date();
+    document.getElementById('f-date').value = now.toISOString().split('T')[0];
+    document.getElementById('f-time').value = now.toTimeString().slice(0,5);
+    document.getElementById('header-date').textContent = now.toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  })();
+
+  // ─── TABS ───
+  function switchTab(t) {
+    document.querySelectorAll('.tab').forEach((el, i) => {
+      el.classList.toggle('active', ['catat','history','rekap'][i] === t);
+    });
+    document.querySelectorAll('.view').forEach((el, i) => {
+      el.classList.toggle('active', ['view-catat','view-history','view-rekap'][i] === 'view-'+t);
+    });
+    if (t === 'history') renderHistory();
+    if (t === 'rekap') renderRekap();
+  }
+
+  // ─── DIRECTION ───
+  function setDir(d) {
+    tradeDir = d;
+    document.getElementById('dir-buy').className = 'dir-btn' + (d === 'BUY' ? ' active buy' : '');
+    document.getElementById('dir-sell').className = 'dir-btn' + (d === 'SELL' ? ' active sell' : '');
+    calcPreview();
+  }
+
+  // ─── KALKULASI ───
+  function calcPips(entry, exit, dir) {
+    return parseFloat(((exit - entry) * (dir === 'BUY' ? 1 : -1) * 10).toFixed(1));
+  }
+  function calcPnl(entry, exit, lot, dir) {
+    return parseFloat(((exit - entry) * (dir === 'BUY' ? 1 : -1) * lot * 100).toFixed(2));
+  }
+
+  function calcPreview() {
+    const entry = parseFloat(document.getElementById('f-entry').value);
+    const exit  = parseFloat(document.getElementById('f-exit').value);
+    const lot   = parseFloat(document.getElementById('f-lot').value);
+    const pipsEl  = document.getElementById('p-pips');
+    const pnlEl   = document.getElementById('p-pnl');
+    const resEl   = document.getElementById('p-result');
+    if (isNaN(entry) || isNaN(exit) || isNaN(lot) || lot <= 0) {
+      [pipsEl, pnlEl, resEl].forEach(el => { el.textContent = '—'; el.className = 'preview-val neu'; });
+      return;
+    }
+    const pips   = calcPips(entry, exit, tradeDir);
+    const pnl    = calcPnl(entry, exit, lot, tradeDir);
+    const result = pnl > 0.5 ? 'WIN' : pnl < -0.5 ? 'LOSS' : 'BE';
+    const cls    = pnl > 0.5 ? 'pos' : pnl < -0.5 ? 'neg' : 'neu';
+    pipsEl.textContent  = (pips >= 0 ? '+' : '') + pips.toFixed(1);
+    pipsEl.className    = 'preview-val ' + cls;
+    pnlEl.textContent   = (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(2);
+    pnlEl.className     = 'preview-val ' + cls;
+    resEl.textContent   = result;
+    resEl.className     = 'preview-val ' + cls;
+  }
+
+  // ─── SAVE ───
+  function saveTrade() {
+    const date  = document.getElementById('f-date').value;
+    const entry = parseFloat(document.getElementById('f-entry').value);
+    const exit  = parseFloat(document.getElementById('f-exit').value);
+    const lot   = parseFloat(document.getElementById('f-lot').value);
+    if (!date || isNaN(entry) || isNaN(exit) || isNaN(lot) || lot <= 0) {
+      alert('Lengkapi tanggal, entry, exit, dan lot size dulu ya!'); return;
+    }
+    const pips   = calcPips(entry, exit, tradeDir);
+    const pnl    = calcPnl(entry, exit, lot, tradeDir);
+    const result = pnl > 0.5 ? 'WIN' : pnl < -0.5 ? 'LOSS' : 'BE';
+    trades.push({
+      id: Date.now(),
+      date,
+      time:    document.getElementById('f-time').value,
+      dir:     tradeDir,
+      session: document.getElementById('f-session').value,
+      entry, exit, lot, pips, pnl, result,
+      note:    document.getElementById('f-note').value.trim()
+    });
+    saveDB();
+    document.getElementById('f-entry').value = '';
+    document.getElementById('f-exit').value  = '';
+    document.getElementById('f-note').value  = '';
+    calcPreview();
+    const msg = document.getElementById('save-msg');
+    msg.classList.add('show');
+    setTimeout(() => msg.classList.remove('show'), 2000);
+  }
+
+  // ─── DELETE ───
+  function deleteTrade(id) {
+    if (!confirm('Hapus trade ini?')) return;
+    trades = trades.filter(t => t.id !== id);
+    saveDB();
+    renderHistory();
+  }
+
+  // ─── FORMAT ───
+  function fmtDate(d) {
+    return new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  }
+  function fmtWeek(wk) {
+    const mon = new Date(wk + 'T00:00:00');
+    const fri = new Date(mon); fri.setDate(fri.getDate() + 4);
+    const o = { day:'numeric', month:'short' };
+    return mon.toLocaleDateString('id-ID', o) + ' – ' + fri.toLocaleDateString('id-ID', o) + ' ' + fri.getFullYear();
+  }
+  function fmtMonth(mo) {
+    const [y, m] = mo.split('-');
+    return new Date(y, m-1, 1).toLocaleDateString('id-ID', { month:'long', year:'numeric' });
+  }
+
+  // ─── HISTORY ───
+  function renderHistory() {
+    const el = document.getElementById('history-content');
+    if (!trades.length) {
+      el.innerHTML = `<div class="empty"><div class="empty-icon">📋</div><p>Belum ada trade. Yuk catat trade pertama!</p></div>`;
+      return;
+    }
+    const sorted = [...trades].sort((a,b) => (b.date+b.time).localeCompare(a.date+a.time));
+    const groups = {};
+    sorted.forEach(t => { if (!groups[t.date]) groups[t.date] = []; groups[t.date].push(t); });
+
+    let html = '';
+    Object.keys(groups).sort((a,b) => b.localeCompare(a)).forEach(date => {
+      const ts    = groups[date];
+      const dayPnl  = ts.reduce((s,t) => s + t.pnl, 0);
+      const dayPips = ts.reduce((s,t) => s + t.pips, 0);
+      const cls   = dayPnl > 0 ? 'pos' : dayPnl < 0 ? 'neg' : 'neu';
+      html += `<div class="day-block">
+        <div class="day-header">
+          <div class="day-title">${fmtDate(date)}</div>
+          <div class="day-summary ${cls}">
+            ${(dayPips>=0?'+':'')+dayPips.toFixed(1)} pips &nbsp;·&nbsp; ${(dayPnl>=0?'+$':'-$')+Math.abs(dayPnl).toFixed(2)}
+          </div>
+        </div>`;
+      ts.forEach(t => {
+        const pCls = t.pnl > 0 ? 'pos' : t.pnl < 0 ? 'neg' : 'neu';
+        html += `<div class="trade-item">
+          <div class="trade-main">
+            <span class="trade-time">${t.time || ''}</span>
+            <span class="badge badge-${t.dir.toLowerCase()}">${t.dir}</span>
+            <span class="badge badge-${t.result.toLowerCase()}">${t.result}</span>
+            <span class="trade-session">${t.session}</span>
+            <span class="trade-pips ${pCls}">${(t.pips>=0?'+':'')+t.pips.toFixed(1)} pips</span>
+            <span class="trade-pnl ${pCls}">${(t.pnl>=0?'+$':'-$')+Math.abs(t.pnl).toFixed(2)}</span>
+            <button class="trade-del" onclick="deleteTrade(${t.id})" title="Hapus">✕</button>
+          </div>
+          <div class="trade-detail">Entry ${t.entry.toFixed(2)} → Exit ${t.exit.toFixed(2)} · Lot ${t.lot.toFixed(2)}</div>
+          ${t.note ? `<div class="trade-note">${t.note}</div>` : ''}
+        </div>`;
+      });
+      html += '</div>';
+    });
+    el.innerHTML = html;
+  }
+
+  // ─── REKAP ───
+  function getWeekKey(dateStr) {
+    const d   = new Date(dateStr + 'T00:00:00');
+    const day = d.getDay();
+    const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+    return new Date(d.setDate(diff)).toISOString().split('T')[0];
+  }
+
+  function groupStats(list) {
+    const pnl  = list.reduce((s,t) => s + t.pnl, 0);
+    const pips = list.reduce((s,t) => s + t.pips, 0);
+    const wins = list.filter(t => t.result === 'WIN').length;
+    return { n: list.length, pnl, pips, wins, wr: list.length ? (wins / list.length * 100) : 0 };
+  }
+
+  function buildTable(groups, fmtFn) {
+    const keys = Object.keys(groups).sort((a,b) => b.localeCompare(a));
+    let html = `<table>
+      <thead><tr>
+        <th>Periode</th><th>Trade</th><th>Win Rate</th><th>Total Pips</th><th>Total P&L</th>
+      </tr></thead><tbody>`;
+    keys.forEach(k => {
+      const g = groupStats(groups[k]);
+      const pCls  = g.pnl  >= 0 ? 'pos' : 'neg';
+      const ppCls = g.pips >= 0 ? 'pos' : 'neg';
+      html += `<tr>
+        <td style="font-weight:500">${fmtFn(k)}</td>
+        <td style="color:#6B6B6B">${g.n}</td>
+        <td>${g.wr.toFixed(0)}%</td>
+        <td class="${ppCls}">${(g.pips>=0?'+':'')+g.pips.toFixed(1)}</td>
+        <td class="${pCls}">${(g.pnl>=0?'+$':'-$')+Math.abs(g.pnl).toFixed(2)}</td>
+      </tr>`;
+    });
+    return html + '</tbody></table>';
+  }
+
+  function renderRekap() {
+    const el = document.getElementById('rekap-content');
+    if (!trades.length) {
+      el.innerHTML = `<div class="empty"><div class="empty-icon">📊</div><p>Belum ada data untuk direkap.</p></div>`;
+      return;
+    }
+    const total  = groupStats(trades);
+    const pCls   = total.pnl  >= 0 ? 'pos' : 'neg';
+    const ppCls  = total.pips >= 0 ? 'pos' : 'neg';
+
+    const weekly = {}, monthly = {};
+    trades.forEach(t => {
+      const wk = getWeekKey(t.date), mo = t.date.slice(0,7);
+      if (!weekly[wk])  weekly[wk]  = [];
+      if (!monthly[mo]) monthly[mo] = [];
+      weekly[wk].push(t);
+      monthly[mo].push(t);
+    });
+
+    el.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Trade</div>
+          <div class="stat-val">${total.n}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Win Rate</div>
+          <div class="stat-val">${total.wr.toFixed(0)}%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Pips</div>
+          <div class="stat-val ${ppCls}">${(total.pips>=0?'+':'')+total.pips.toFixed(1)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total P&L</div>
+          <div class="stat-val ${pCls}">${(total.pnl>=0?'+$':'-$')+Math.abs(total.pnl).toFixed(2)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Win</div>
+          <div class="stat-val pos">${total.wins}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Loss</div>
+          <div class="stat-val neg">${total.n - total.wins}</div>
+        </div>
+      </div>
+
+      <div class="section-label">Rekap Mingguan</div>
+      <div class="card" style="padding:0;overflow:hidden">
+        ${buildTable(weekly, fmtWeek)}
+      </div>
+
+      <div class="section-label">Rekap Bulanan</div>
+      <div class="card" style="padding:0;overflow:hidden">
+        ${buildTable(monthly, fmtMonth)}
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>
